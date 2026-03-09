@@ -1,0 +1,411 @@
+/* ── Reset & base ─────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy: #1a2b5e;
+  --black: #111;
+  --white: #fff;
+  --gray: #f4f4f4;
+  --mid-gray: #888;
+  --ribbon-h: 42px;
+  --nav-h: 56px;
+  --font: "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+
+html, body, #root { height: 100%; }
+
+body {
+  font-family: var(--font);
+  background: var(--white);
+  color: var(--black);
+  font-size: 16px;
+}
+
+/* ── App shell ────────────────────────────────────────────────────── */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ── Ribbon ───────────────────────────────────────────────────────── */
+.ribbon {
+  height: var(--ribbon-h);
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  flex-shrink: 0;
+}
+
+.ribbon-link {
+  color: var(--white);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.4);
+  padding: 4px 14px;
+  border-radius: 3px;
+  transition: background 0.15s;
+}
+
+.ribbon-link:hover { background: rgba(255,255,255,0.12); }
+
+/* ── Slide stage ──────────────────────────────────────────────────── */
+.slide-stage {
+  flex: 1;
+  overflow: auto;
+  padding: 32px 48px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* ── Base slide ───────────────────────────────────────────────────── */
+.slide {
+  width: 100%;
+  max-width: 1100px;
+  min-height: 500px;
+  position: relative;
+  padding-bottom: 60px; /* room for footer */
+}
+
+/* ── Slide label (corner number) ──────────────────────────────────── */
+.slide-label {
+  position: absolute;
+  top: -8px;
+  left: -16px;
+  background: var(--black);
+  color: var(--white);
+  font-size: 22px;
+  font-weight: 700;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Typography ───────────────────────────────────────────────────── */
+.slide-title {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-align: center;
+  margin-bottom: 10px;
+  padding-left: 48px;
+}
+
+.slide-subtitle {
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+h2.slide-subtitle {
+  font-size: 18px;
+  letter-spacing: 0.06em;
+}
+
+.block-heading { font-weight: 700; margin-bottom: 6px; margin-top: 12px; }
+
+.section-label { font-weight: 700; margin-bottom: 8px; }
+
+ul { padding-left: 20px; }
+ul li { margin-bottom: 6px; line-height: 1.5; }
+
+/* ── Slide footer (black bar) ─────────────────────────────────────── */
+.slide-footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--black);
+  color: var(--white);
+  padding: 10px 24px;
+  font-size: 14px;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* ── Cover ────────────────────────────────────────────────────────── */
+.slide-cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 540px;
+}
+
+.cover-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.cover-content .slide-img { max-width: 380px; }
+
+.cover-tagline {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-align: center;
+}
+
+/* ── Problem ──────────────────────────────────────────────────────── */
+.problem-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-top: 16px;
+}
+
+.problem-right { display: flex; flex-direction: column; align-items: center; }
+
+.problem-labels {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  font-weight: 700;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+/* ── Problem data ─────────────────────────────────────────────────── */
+.problem-data-blocks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 16px;
+}
+
+.data-block { text-align: center; }
+
+.data-tag {
+  border: 2px solid var(--black);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 4px 10px;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+.data-detail { font-size: 13px; color: var(--mid-gray); margin-top: 4px; }
+
+/* ── Refs ─────────────────────────────────────────────────────────── */
+.slide-refs .slide-title { padding-left: 64px; }
+.refs-list { padding-left: 64px; margin-top: 16px; }
+.ref-item {
+  margin-bottom: 18px;
+  line-height: 1.6;
+  font-size: 14px;
+  border-left: 3px solid var(--navy);
+  padding-left: 14px;
+}
+
+/* ── Solution ─────────────────────────────────────────────────────── */
+.solution-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-top: 16px;
+}
+
+.img-caption {
+  font-size: 13px;
+  color: var(--mid-gray);
+  text-align: center;
+  margin-top: 8px;
+}
+
+/* ── Elasticity ───────────────────────────────────────────────────── */
+.elasticity-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-top: 16px;
+}
+
+.before-after {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  justify-content: center;
+}
+
+.ba-col { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.ba-label { font-weight: 700; font-size: 15px; }
+.ba-arrow { font-size: 28px; color: var(--mid-gray); margin-top: 60px; }
+
+/* ── Competitive ──────────────────────────────────────────────────── */
+.slide-competitive .slide-title { font-size: 22px; }
+.slide-competitive .slide-subtitle { font-size: 13px; margin-bottom: 14px; }
+
+.comp-table-wrap { overflow-x: auto; }
+
+.comp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.comp-table th {
+  background: var(--navy);
+  color: var(--white);
+  padding: 8px 12px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.comp-table th:first-child { text-align: left; }
+
+.comp-table td {
+  padding: 7px 12px;
+  border-bottom: 1px solid #e0e0e0;
+  text-align: center;
+}
+
+.comp-table td:first-child { text-align: left; font-weight: 500; }
+
+.comp-highlight td { background: #e8ecf7; font-weight: 700; }
+
+.score-cell { font-size: 16px; }
+
+.comp-legend {
+  display: flex;
+  gap: 24px;
+  font-size: 13px;
+  margin-top: 10px;
+  justify-content: flex-end;
+  padding-right: 12px;
+}
+
+/* ── Two-col layout ───────────────────────────────────────────────── */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-top: 20px;
+}
+
+/* ── Buyers grid ──────────────────────────────────────────────────── */
+.buyers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.buyer-card {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 20px;
+}
+
+.buyer-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+
+.buyer-label { font-weight: 700; font-size: 13px; margin-bottom: 6px; }
+.buyer-note { font-size: 13px; color: var(--mid-gray); margin-top: 10px; font-style: italic; }
+
+/* ── Center-layout slides ─────────────────────────────────────────── */
+.slide-center { display: flex; flex-direction: column; align-items: center; text-align: center; }
+
+.big-statement {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 16px 0 24px;
+  text-align: center;
+}
+
+.centered-list { text-align: left; max-width: 600px; }
+.centered-list li { margin-bottom: 10px; font-size: 15px; }
+
+.traction-list { text-align: left; max-width: 560px; }
+.traction-list li { margin-bottom: 10px; font-size: 16px; }
+
+/* ── Closing ──────────────────────────────────────────────────────── */
+.slide-closing { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; padding-top: 32px; }
+
+.closing-body { font-size: 18px; font-weight: 600; max-width: 700px; }
+
+.closing-statement { font-size: 15px; max-width: 700px; color: #444; line-height: 1.7; }
+
+/* ── Images ───────────────────────────────────────────────────────── */
+.slide-img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+
+.asset-fallback {
+  width: 100%;
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  padding: 20px;
+  border: 1px dashed #c05252;
+  background: #fff3f3;
+  color: #8d2020;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* ── Navigation bar ───────────────────────────────────────────────── */
+.nav {
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  border-top: 1px solid #e0e0e0;
+  flex-shrink: 0;
+}
+
+.nav-btn {
+  background: none;
+  border: 1px solid #ccc;
+  font-size: 20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.12s;
+}
+
+.nav-btn:hover:not(:disabled) { background: var(--gray); }
+.nav-btn:disabled { opacity: 0.3; cursor: default; }
+
+.nav-counter {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mid-gray);
+  min-width: 56px;
+  text-align: center;
+}
+
+/* ── Responsive ───────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .slide-stage { padding: 20px 16px; }
+  .problem-body,
+  .problem-data-blocks,
+  .solution-body,
+  .elasticity-body,
+  .two-col,
+  .buyers-grid {
+    grid-template-columns: 1fr;
+  }
+  .slide-title { font-size: 20px; }
+  .asset-fallback { min-height: 140px; }
+}

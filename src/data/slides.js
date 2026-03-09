@@ -1,0 +1,221 @@
+// AISync Pitch Deck — v3-7 "GETIN GET OUT FAST"
+// Edit slide content here. Order = display order.
+// Images go in /public/assets/slides/ and are referenced by filename.
+
+export const slides = [
+  {
+    id: "01",
+    label: "1",
+    type: "cover",
+    logo: true, // uses logo image
+    tagline: "TURNS CONVERSATIONS INTO PROCESS",
+    image: "slide-01-logo.png", // place logo PNG in /public/assets/slides/
+  },
+  {
+    id: "02a",
+    label: "2a",
+    type: "problem",
+    title: "THE PROBLEM",
+    subtitle: "AI is conversational. Professional work is structural.",
+    bodyLeft: [
+      {
+        heading: "A. Fragmentation of the problem",
+        items: ["Context limit", "No traceability", "Workflow fragmentation"],
+      },
+      {
+        heading: "B. Single-model risk",
+        items: ["Cognitive blind spots", "No cross-verification"],
+      },
+    ],
+    image: "slide-02a-illustration.png",
+    imageAltLeft: "CONVERSATIONS",
+    imageAltRight: "PROCESS",
+    footer: "The problem isn't intelligence. It's operational structure.",
+  },
+  {
+    id: "02b",
+    label: "2b",
+    type: "problem-data",
+    title: "PROBLEM",
+    footer:
+      "AI usage is already broad, but enterprise-scale operationalization is still shallow (McKinsey)",
+    blocks: [
+      {
+        tag: "ADOPTION",
+        image: "slide-02b-adoption.png",
+        text: "AI adoption is broad, but scaling is shallow",
+        detail: "Broad adoption. Shallow operationalization.",
+      },
+      {
+        tag: "FEAR TO FAILURE",
+        image: "slide-02b-fear.png",
+        text: "Executives push forward without full trust",
+      },
+      {
+        tag: "SHALLOW USAGE",
+        image: "slide-02b-shallow.png",
+        text: "AI is still mostly used for narrow productivity tasks",
+      },
+    ],
+  },
+  {
+    id: "02refs",
+    label: "2 — Refs",
+    type: "refs",
+    title: "PROBLEM — Sources",
+    refs: [
+      "McKinsey: More than three-quarters of organizations already use AI in at least one business function, but only 1% consider their rollouts mature. Less than one-third follow most gen-AI adoption practices.",
+      "IBM: 64% of CEOs say the risk of falling behind pushes them to invest before fully understanding the value. Only one in five companies has a mature governance model for autonomous AI agents.",
+      "Gallup / Deloitte: The most common workplace AI uses are chatbots and writing tools. Daily use remains ~10% of the U.S. workforce. Only 34% of organizations say they are using AI to deeply transform the business.",
+    ],
+  },
+  {
+    id: "03a",
+    label: "3a",
+    type: "solution",
+    title: "THE SOLUTION",
+    subtitle: "AISync turns AI from fragmented conversation into governed operational work.",
+    bullets: [
+      "Human as Director",
+      "Local documentation as canonical project memory",
+      "Refreshable agents instead of fragile super-sessions",
+      "Manager-led hierarchy for human control",
+      "Organizational elasticity as work grows",
+    ],
+    image: "slide-03a-illustration.png",
+    caption: "Human-in-the-loop by design, not by exception.",
+    footer: "AISync formalizes AI-assisted work into a controlled, auditable long-term process.",
+  },
+  {
+    id: "03b",
+    label: "3b",
+    type: "solution-elasticity",
+    title: "THE SOLUTION",
+    subtitle: "ORGANIZATIONAL ELASTICITY",
+    bodyText: [
+      "Dynamic scaling",
+      "A consulting firm starts with 1 Manager + 3 Workers on a market entry strategy.",
+      "Week 3: needs deep analysis.",
+      "The user PROMOTES Worker 3 to Sub-Manager, which then:",
+    ],
+    bodyBullets: [
+      "Delegates the original task to Worker-Strategy-A",
+      "Assigns the new research to Worker-Strategy-B",
+    ],
+    closing: ["The hierarchy grows organically as the project needs it.", "This is operational elasticity"],
+    imageBefore: "slide-03b-before.png",
+    imageAfter: "slide-03b-after.png",
+    footer: "AISync → Dynamic structure that grows organically with the Project.",
+  },
+  {
+    id: "03c",
+    label: "3c",
+    type: "competitive",
+    title: "COMPETITIVE LANDSCAPE",
+    subtitle: "Others add AI to workflows. AISync turns AI work into a human-directed, traceable, elastic operating system",
+    footer: "AISync is the only platform built around structured human control, local data ownership, traceability, and operational elasticity",
+    columns: ["Platform", "Human-on-the-loop by design", "Data lives locally", "Traceability", "Operational elasticity"],
+    rows: [
+      { name: "AISync", scores: ["●", "●", "●", "●"], highlight: true },
+      { name: "Anthropic Agent Teams", scores: ["◐", "◐", "◐", "◐"] },
+      { name: "ChatGPT Projects", scores: ["◐", "○", "◐", "○"] },
+      { name: "Microsoft Copilot / Copilot Studio", scores: ["◐", "○", "◐", "○"] },
+      { name: "CrewAI / LangGraph", scores: ["◐", "◐", "◐", "◐"] },
+      { name: "Notion AI", scores: ["◐", "○", "◐", "○"] },
+      { name: "Camunda", scores: ["●", "◐", "●", "◐"] },
+      { name: "Salesforce Agentforce", scores: ["●", "○", "●", "◐"] },
+      { name: "ClickUp", scores: ["◐", "○", "●", "○"] },
+      { name: "Paperclip.ing", scores: ["○", "●", "◐", "◐"] },
+    ],
+    legend: [
+      { symbol: "●", label: "Strong" },
+      { symbol: "◐", label: "Partial" },
+      { symbol: "○", label: "Weak" },
+    ],
+  },
+  {
+    id: "04",
+    label: "4",
+    type: "platform-value",
+    title: "WHY THIS MATTERS TO PLATFORM COMPANIES",
+    subtitle: "AISync turns AI from fragmented conversation into governed operational work.",
+    sectionTitle: "Why a major AI platform would care",
+    bullets: [
+      "Lower dependence on ever-growing session state",
+      "Stronger continuity through structured project memory",
+      "More enterprise-ready workflow discipline",
+      "Better human control and governance",
+      "Customizable organizational structure on top of model capability",
+      "This is where AISync becomes valuable as a platform accelerant, not just another app.",
+    ],
+    whatChanged: [
+      "Local documentation as canonical project memory",
+      "Refreshable agents instead of fragile super-sessions",
+      "Manager-led hierarchy for human control",
+      "Organizational elasticity as work grows",
+    ],
+  },
+  {
+    id: "05",
+    label: "5",
+    type: "strategic-fit",
+    title: "STRATEGIC FIT BY BUYER",
+    subtitle: "The same core asset has three buyer-specific angles",
+    sectionTitle: "Why a major AI platform would care",
+    buyers: [
+      {
+        name: "Anthropic",
+        bestFit: ["Steerability", "MCP ecosystem", "Claude Projects", "Serious workflow tooling."],
+        note: "Anthropic describes itself as building reliable, interpretable, and steerable AI systems.",
+      },
+      {
+        name: "OpenAI",
+        bestFit: ["Apps in ChatGPT", "Agent orchestration", "Projects, tracing, structured in-product workflows."],
+        note: "Already has the Apps SDK for apps inside and agentic applications.",
+      },
+      {
+        name: "Google / Gemini",
+        bestFit: ["Enterprise agent orchestration", "Governed agent systems", "Deployment into complex organizations."],
+        note: "Gemini Enterprise is also positioned as an AI assistant and agentic platform.",
+      },
+    ],
+  },
+  {
+    id: "06",
+    label: "6",
+    type: "acquirable",
+    title: "WHY AISYNC IS ACQUIRABLE",
+    subtitle: "It sits above raw intelligence and below enterprise execution.",
+    statement: "AISync is not another model. It is an operating layer.",
+    bullets: [
+      "Model-agnostic logic, platform-specific fit",
+      "Complements existing product direction",
+      "Solves workflow/governance gap without requiring a new foundation model",
+      "Can be integrated as app, orchestration layer, or enterprise feature set",
+    ],
+  },
+  {
+    id: "07",
+    label: "7",
+    type: "traction",
+    title: "TRACTION AND PROOF",
+    statement: "AISync is not another model. It is an operating layer.",
+    bullets: [
+      "Used manually for 6+ months in real consulting work",
+      "12+ friction points documented",
+      "~40% time saved on documentation",
+      "Design partner committed",
+      "Engineering partner ready",
+      "Two firms interested in beta",
+    ],
+  },
+  {
+    id: "04a",
+    label: "4a",
+    type: "closing",
+    title: "WHY THIS MATTERS TO PLATFORM COMPANIES",
+    body: "AI usage is already broad, but enterprise-scale operationalization is still shallow.",
+    closing:
+      "AISync solves the gap between powerful AI agent capabilities and the governed team workflows enterprises still need. It would not compete with platforms like OpenAI, Anthropic, or Gemini — it would accelerate their path into long-running, traceable, human-directed work.",
+  },
+];
